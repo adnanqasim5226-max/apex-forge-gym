@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Schedule — Apex Forge Athletics</title>
+  <meta name="description" content="Book live group strength, HIIT, boxing, and mobility classes at Apex Forge Athletics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="schedule">
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__links">
+        <a class="utility-bar__link" href="tel:03072820877"><span>📞</span><span>03072820877</span></a>
+        <a class="utility-bar__link" href="mailto:adnanqasim5226@gmail.com"><span>✉️</span><span>adnanqasim5226@gmail.com</span></a>
+      </div>
+      <div class="utility-bar__links">
+        <span>Open Daily: 05:30 AM – 11:00 PM</span>
+        <a class="utility-bar__link" href="https://wa.me/923072820877" target="_blank" rel="noopener noreferrer">WhatsApp Desk →</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand"><span class="brand__mark">AF</span><span>Apex Forge</span></a>
+      <nav class="nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav__link" data-nav="home">Home</a>
+        <a href="programs.html" class="nav__link" data-nav="programs">Programs</a>
+        <a href="schedule.html" class="nav__link" data-nav="schedule">Schedule</a>
+        <a href="coaches.html" class="nav__link" data-nav="coaches">Coaches</a>
+        <a href="calculators.html" class="nav__link" data-nav="calculators">Calculators</a>
+        <a href="membership.html" class="nav__link" data-nav="membership">Membership</a>
+        <a href="contact.html" class="nav__link" data-nav="contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="headerAuthBtn">Log In / Sign Up</button>
+        <button type="button" class="btn btn--outline btn--sm bookings-trigger" id="openBookingsDrawerBtn">
+          <span>My Bookings</span>
+          <span class="bookings-count" id="bookingsCountBadge">0</span>
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" id="headerFreePassBtn">Free 7-Day Pass</button>
+        <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <div>
+          <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Schedule</span></div>
+          <span class="eyebrow">Real-Time Timetable</span>
+          <h1 class="section-title">Weekly Class Schedule</h1>
+          <p class="section-subtitle" style="margin-top:0.75rem;">
+            Reserve or cancel your spot instantly. All bookings persist across pages in My Bookings.
+          </p>
+        </div>
+        <a href="coaches.html" class="btn btn--outline">Looking for 1-on-1 PT? →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="schedule-controls">
+          <div class="filter-bar" id="dayFilterBar" style="margin-bottom:0;" role="tablist" aria-label="Select day of week"></div>
+          <div class="schedule-search">
+            <label for="scheduleSearchInput" class="sr-only">Search classes or coaches</label>
+            <input type="search" id="scheduleSearchInput" class="input" placeholder="Search class or coach..." />
+            <label for="scheduleCategorySelect" class="sr-only">Filter by class category</label>
+            <select id="scheduleCategorySelect" class="input">
+              <option value="all">All Categories</option>
+              <option value="strength">Strength</option>
+              <option value="hiit">HIIT</option>
+              <option value="combat">Combat</option>
+              <option value="recovery">Recovery</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="schedule-list" id="scheduleList" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom:0.85rem;"><span class="brand__mark">AF</span><span>Apex Forge</span></a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:320px;">Strength, athletic conditioning, and combat fitness under one roof.</p>
+        </div>
+        <div>
+          <h3 class="footer__heading">Pages</h3>
+          <ul class="footer__links">
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="schedule.html">Class Schedule</a></li>
+            <li><a href="coaches.html">Coaches</a></li>
+            <li><a href="calculators.html">BMI &amp; Macros</a></li>
+            <li><a href="membership.html">Memberships</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Direct Contact</h3>
+          <ul class="footer__links">
+            <li><a href="tel:03072820877">📞 03072820877</a></li>
+            <li><a href="mailto:adnanqasim5226@gmail.com">✉️ adnanqasim5226@gmail.com</a></li>
+            <li><a href="https://wa.me/923072820877" target="_blank" rel="noopener noreferrer">💬 WhatsApp Support</a></li>
+            <li>Mon–Sun: 05:30 AM – 11:00 PM</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer__heading">Training Newsletter</h3>
+          <p style="color:var(--text-secondary);font-size:0.86rem;margin-top:0;">Get weekly workout templates and member offers.</p>
+          <form id="newsletterForm" style="display:flex;gap:0.5rem;flex-wrap:wrap;" novalidate>
+            <label for="newsletterEmail" class="sr-only">Email for newsletter</label>
+            <input type="email" id="newsletterEmail" class="input" style="flex:1;min-width:170px;" placeholder="Enter your email" required />
+            <button type="submit" class="btn btn--primary btn--sm">Join</button>
+          </form>
+          <div id="newsletterStatus" style="font-size:0.8rem;color:var(--success);margin-top:0.5rem;"></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="currentYear"></span> Apex Forge Athletics. All rights reserved.</span>
+        <span>Managed Desk: adnanqasim5226@gmail.com • 03072820877</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="bookingsDrawerBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="modal__title" id="drawerTitle" style="font-size:1.55rem;">My Bookings</h2>
+        <button type="button" class="btn btn--ghost btn--sm" id="closeBookingsDrawerBtn" aria-label="Close bookings drawer">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-secondary);margin:0;">Your reserved group classes and 1-on-1 coaching sessions are saved locally in your browser.</p>
+      <div id="bookingsDrawerBody" style="display:grid;gap:0.8rem;flex:1;align-content:start;"></div>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:1rem;display:grid;gap:0.65rem;">
+        <div style="font-size:0.82rem;color:var(--text-secondary);">Need rescheduling help? Call <a href="tel:03072820877" style="color:var(--accent);">03072820877</a></div>
+        <button type="button" class="btn btn--danger btn--sm" id="clearAllBookingsBtn">Clear All Bookings</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="appModalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+      <div class="modal__header">
+        <div>
+          <span class="badge badge--accent" id="appModalEyebrow">Modal</span>
+          <h2 class="modal__title" id="appModalTitle" style="margin-top:0.5rem;">Title</h2>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <div id="appModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
