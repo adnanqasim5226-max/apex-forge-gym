@@ -836,19 +836,43 @@
 
   function updateAuthHeader() {
     const btn = document.getElementById('headerAuthBtn');
-    if (!btn) return;
-    if (state.currentUser) {
-      const firstName = state.currentUser.name.split(/\s+/)[0] || 'Member';
-      btn.textContent = `👤 ${firstName}`;
-      btn.classList.remove('btn--ghost');
-      btn.classList.add('btn--outline');
-      btn.setAttribute('aria-label', `Member account: ${state.currentUser.name}`);
-    } else {
-      btn.textContent = 'Log In / Sign Up';
-      btn.classList.remove('btn--outline');
-      btn.classList.add('btn--ghost');
-      btn.setAttribute('aria-label', 'Log in or sign up');
+    const isCompact = window.innerWidth <= 560;
+    if (btn) {
+      if (state.currentUser) {
+        const firstName = state.currentUser.name.split(/\s+/)[0] || 'Member';
+        btn.textContent = `👤 ${firstName}`;
+        btn.classList.remove('btn--ghost');
+        btn.classList.add('btn--outline');
+        btn.setAttribute('aria-label', `Member account: ${state.currentUser.name}`);
+      } else {
+        btn.textContent = isCompact ? 'Log In' : 'Log In / Sign Up';
+        btn.classList.remove('btn--outline');
+        btn.classList.add('btn--ghost');
+        btn.setAttribute('aria-label', 'Log in or sign up');
+      }
     }
+
+    const bookingsBtn = document.getElementById('openBookingsDrawerBtn');
+    const bookingsLabel = bookingsBtn?.querySelector('span:first-child');
+    if (bookingsLabel) {
+      bookingsLabel.textContent = isCompact ? 'Bookings' : 'My Bookings';
+    }
+  }
+
+  function initMobileNavActions() {
+    const mainNav = document.getElementById('mainNav');
+    if (!mainNav || mainNav.querySelector('.mobile-nav-actions')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'mobile-nav-actions';
+    wrap.innerHTML = `
+      <button type="button" class="btn btn--primary btn--sm btn--block" id="mobileNavFreePassBtn">Claim 7-Day Free Pass</button>
+    `;
+    mainNav.appendChild(wrap);
+    document.getElementById('mobileNavFreePassBtn')?.addEventListener('click', () => {
+      mainNav.classList.remove('is-open');
+      document.getElementById('menuToggleBtn')?.setAttribute('aria-expanded', 'false');
+      openFreePassModal();
+    });
   }
 
   function openAccountModal() {
@@ -1734,7 +1758,9 @@
     }
 
     highlightActiveNav();
+    initMobileNavActions();
     updateAuthHeader();
+    window.addEventListener('resize', updateAuthHeader);
     initScheduleQueryParams();
     renderPrograms();
     renderDayTabs();

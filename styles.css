@@ -47,6 +47,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 18px);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -56,7 +58,8 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img {
@@ -460,11 +463,12 @@ button {
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 7vw, 5.6rem);
+  font-size: clamp(2.15rem, 8.2vw, 5.4rem);
   font-weight: 800;
-  line-height: 0.93;
+  line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  overflow-wrap: break-word;
   margin: 0 0 1.3rem;
 }
 
@@ -497,7 +501,7 @@ button {
 
 .stat__num {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: clamp(1.35rem, 5vw, 2rem);
   font-weight: 800;
   color: var(--text-primary);
   line-height: 1;
@@ -697,6 +701,9 @@ button {
 }
 
 .input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
@@ -993,8 +1000,11 @@ button {
 
 .billing-switch {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
+  max-width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-pill);
@@ -1228,6 +1238,7 @@ button {
 
 .contact-method__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.45rem;
 }
 
@@ -1458,8 +1469,42 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Prevent Grid/Flex Child Overflow & Responsive Breakpoints
    ========================================================================== */
+
+.hero__grid > *,
+.calc-shell > *,
+.grid-2 > *,
+.grid-3 > *,
+.form-grid > *,
+.class-row > *,
+.footer__grid > *,
+.hero__stats > *,
+.macro-grid > * {
+  min-width: 0;
+}
+
+.testimonial-shell,
+.contact-card,
+.plan-card,
+.trainer-card,
+.program-card,
+.overview-card,
+.hero-card,
+.calc-result,
+.faq-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mobile-nav-actions {
+  display: none;
+  width: 100%;
+  padding-top: 0.85rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+  gap: 0.65rem;
+}
 
 @media (max-width: 1024px) {
   .hero__grid,
@@ -1480,12 +1525,19 @@ button {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 980px) {
+  .header__inner {
+    gap: 0.75rem;
+  }
+
   .nav {
     position: fixed;
     top: var(--header-height);
     left: 0;
     right: 0;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    z-index: 95;
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border-strong);
     flex-direction: column;
@@ -1497,6 +1549,15 @@ button {
 
   .nav.is-open {
     display: flex;
+  }
+
+  .mobile-nav-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  #headerFreePassBtn {
+    display: none;
   }
 
   .menu-toggle {
@@ -1513,5 +1574,125 @@ button {
   .class-row {
     grid-template-columns: 1fr;
     gap: 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.5rem, var(--container-max));
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .page-hero {
+    padding: 2.75rem 0 2.25rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 3rem 0 2.75rem;
+  }
+
+  .utility-bar__inner {
+    justify-content: center;
+    text-align: center;
+    gap: 0.3rem 0.9rem;
+  }
+
+  .utility-bar__links {
+    justify-content: center;
+    gap: 0.35rem 0.9rem;
+  }
+
+  .brand {
+    font-size: 1.18rem;
+    gap: 0.45rem;
+  }
+
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+  }
+
+  .header__actions {
+    gap: 0.4rem;
+  }
+
+  .header__actions .btn--sm {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  .menu-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .header__actions .btn {
+    white-space: nowrap;
+  }
+
+  .schedule-search {
+    width: 100%;
+  }
+
+  .schedule-search > * {
+    flex: 1 1 100%;
+  }
+
+  .calc-shell,
+  .calc-result,
+  .contact-card,
+  .testimonial-shell,
+  .plan-card,
+  .hero-card,
+  .modal {
+    padding: 1.25rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .drawer {
+    width: 100%;
+    max-width: 100vw;
+    padding: 1.25rem;
+  }
+
+  .hero__stats {
+    gap: 0.75rem;
+  }
+
+  .macro-grid {
+    gap: 0.5rem;
+  }
+
+  .macro-box {
+    padding: 0.65rem 0.35rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .header__actions .btn--sm {
+    padding: 0.38rem 0.52rem;
+    font-size: 0.72rem;
+  }
+
+  .hero__cta .btn {
+    width: 100%;
   }
 }
